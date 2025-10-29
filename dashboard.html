@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Health4Life Dashboard - Your Personal Health Hub">
+    <meta name="author" content="Nyerhovwo.t">
+    <title>Health4Life Dashboard</title>
+
+    <!--favicons-->
+    <link rel="stylesheet" href="">
+
+    <!--vendors-->
+    <link rel="stylesheet" href="./assets/vendors/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./assets/vendors/OwlCarousel2-2.3.4/dist/assets/owl.carousel.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!--main-->
+    <link rel="stylesheet" href="./assets/css/h4l.css">
+    <link rel="stylesheet" href="./assets/css/dashboard.css">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="./assets/img/logo/2-removebg-preview.png" alt="Health4Life" class="nav-logo">
+                <span class="brand-text">Health4Life</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="bi bi-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link active">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-heart-pulse"></i>
+                    <span>Health</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="./assets/img/testimonial/base.jpeg" alt="User" class="profile-img">
+                    <span class="user-name">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" data-action="symptom-check">
+                            <i class="bi bi-search"></i>
+                            <span>Symptom Check</span>
+                        </button>
+                        <button class="action-btn" data-action="book-appointment">
+                            <i class="bi bi-calendar-plus"></i>
+                            <span>Book Appointment</span>
+                        </button>
+                        <button class="action-btn" data-action="emergency">
+                            <i class="bi bi-telephone"></i>
+                            <span>Emergency</span>
+                        </button>
+                        <button class="action-btn" data-action="medication">
+                            <i class="bi bi-capsule"></i>
+                            <span>Medications</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Health Metrics</h3>
+                    <div class="health-metrics">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="bi bi-heart-pulse"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value">72</span>
+                                <span class="metric-label">BPM</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="bi bi-thermometer"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value">98.6°F</span>
+                                <span class="metric-label">Temperature</span>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="bi bi-speedometer2"></i>
+                            </div>
+                            <div class="metric-info">
+                                <span class="metric-value">120/80</span>
+                                <span class="metric-label">BP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Recent Activity</h3>
+                    <div class="recent-activity">
+                        <div class="activity-item">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>Appointment completed</span>
+                            <small>2 hours ago</small>
+                        </div>
+                        <div class="activity-item">
+                            <i class="bi bi-capsule text-primary"></i>
+                            <span>Medication reminder</span>
+                            <small>4 hours ago</small>
+                        </div>
+                        <div class="activity-item">
+                            <i class="bi bi-heart-pulse text-danger"></i>
+                            <span>Health check-up</span>
+                            <small>1 day ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1 class="welcome-title">Welcome back, John!</h1>
+                    <p class="welcome-subtitle">Here's your health overview for today</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary" id="aiChatBtn">
+                        <i class="bi bi-robot"></i>
+                        <span>AI Health Assistant</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Health Overview Cards -->
+                <div class="dashboard-card health-overview">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-heart-pulse"></i>
+                            Health Overview
+                        </h3>
+                        <button class="card-action">
+                            <i class="bi bi-three-dots"></i>
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="health-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon bg-success">
+                                    <i class="bi bi-heart"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value">Excellent</span>
+                                    <span class="stat-label">Overall Health</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon bg-warning">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value">2</span>
+                                    <span class="stat-label">Pending Tests</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon bg-info">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value">3</span>
+                                    <span class="stat-label">Upcoming Appointments</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Chat Widget -->
+                <div class="dashboard-card ai-chat-widget">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-robot"></i>
+                            AI Health Assistant
+                        </h3>
+                        <div class="ai-status">
+                            <span class="status-dot online"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="ai-suggestions">
+                            <p class="suggestion-text">Ask me anything about your health:</p>
+                            <div class="suggestion-chips">
+                                <button class="suggestion-chip" data-query="How can I improve my sleep?">
+                                    <i class="bi bi-moon"></i>
+                                    Sleep tips
+                                </button>
+                                <button class="suggestion-chip" data-query="What should I eat for breakfast?">
+                                    <i class="bi bi-egg-fried"></i>
+                                    Nutrition advice
+                                </button>
+                                <button class="suggestion-chip" data-query="How often should I exercise?">
+                                    <i class="bi bi-activity"></i>
+                                    Exercise plan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="dashboard-card appointments-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-calendar-event"></i>
+                            Upcoming Appointments
+                        </h3>
+                        <a href="#" class="card-link">View All</a>
+                    </div>
+                    <div class="card-content">
+                        <div class="appointments-list">
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">10:00 AM</span>
+                                    <span class="date">Today</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4 class="doctor-name">Dr. Sarah Johnson</h4>
+                                    <p class="appointment-type">General Checkup</p>
+                                </div>
+                                <div class="appointment-status">
+                                    <span class="status-badge confirmed">Confirmed</span>
+                                </div>
+                            </div>
+                            <div class="appointment-item">
+                                <div class="appointment-time">
+                                    <span class="time">2:30 PM</span>
+                                    <span class="date">Tomorrow</span>
+                                </div>
+                                <div class="appointment-details">
+                                    <h4 class="doctor-name">Dr. Michael Chen</h4>
+                                    <p class="appointment-type">Cardiology Consultation</p>
+                                </div>
+                                <div class="appointment-status">
+                                    <span class="status-badge pending">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Doctor -->
+                <div class="dashboard-card contact-doctor-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-telephone"></i>
+                            Contact Doctor
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="contact-options">
+                            <button class="contact-btn emergency">
+                                <i class="bi bi-telephone-fill"></i>
+                                <span>Emergency Call</span>
+                                <small>24/7 Available</small>
+                            </button>
+                            <button class="contact-btn video-call">
+                                <i class="bi bi-camera-video-fill"></i>
+                                <span>Video Consultation</span>
+                                <small>Schedule Now</small>
+                            </button>
+                            <button class="contact-btn message">
+                                <i class="bi bi-chat-dots-fill"></i>
+                                <span>Send Message</span>
+                                <small>Quick Response</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Tips -->
+                <div class="dashboard-card health-tips-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-lightbulb"></i>
+                            Daily Health Tips
+                        </h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="health-tips">
+                            <div class="tip-item">
+                                <div class="tip-icon">
+                                    <i class="bi bi-droplet"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Stay Hydrated</h4>
+                                    <p>Drink at least 8 glasses of water daily for optimal health.</p>
+                                </div>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-icon">
+                                    <i class="bi bi-moon"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Quality Sleep</h4>
+                                    <p>Get 7-9 hours of sleep for better mental and physical health.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Test Results -->
+                <div class="dashboard-card test-results-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="bi bi-clipboard-data"></i>
+                            Recent Test Results
+                        </h3>
+                        <a href="#" class="card-link">View All</a>
+                    </div>
+                    <div class="card-content">
+                        <div class="test-results">
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <h4 class="test-name">Blood Pressure</h4>
+                                    <span class="test-date">2 days ago</span>
+                                </div>
+                                <div class="test-result">
+                                    <span class="result-value normal">120/80</span>
+                                    <span class="result-status">Normal</span>
+                                </div>
+                            </div>
+                            <div class="test-item">
+                                <div class="test-info">
+                                    <h4 class="test-name">Cholesterol</h4>
+                                    <span class="test-date">1 week ago</span>
+                                </div>
+                                <div class="test-result">
+                                    <span class="result-value good">180</span>
+                                    <span class="result-status">Good</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Chat Modal -->
+    <div class="modal fade" id="aiChatModal" tabindex="-1" aria-labelledby="aiChatModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content ai-chat-modal">
+                <div class="modal-header ai-chat-header">
+                    <div class="ai-chat-title">
+                        <div class="ai-avatar">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div class="ai-info">
+                            <h4>Health4Life AI Assistant</h4>
+                            <span class="ai-status-text">Online • Ready to help</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ai-chat-body">
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <div class="message-avatar">
+                                    <i class="bi bi-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <p>Hello! I'm your AI Health Assistant. I can help you with:</p>
+                                        <ul>
+                                            <li>Health questions and concerns</li>
+                                            <li>Symptom analysis</li>
+                                            <li>Medication information</li>
+                                            <li>Lifestyle recommendations</li>
+                                            <li>Emergency guidance</li>
+                                        </ul>
+                                        <p>How can I assist you today?</p>
+                                    </div>
+                                    <div class="message-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <div class="input-group">
+                                    <input type="text" class="form-control chat-input" id="chatInput" placeholder="Ask me anything about your health..." autocomplete="off">
+                                    <button class="btn btn-primary send-btn" id="sendBtn" type="button">
+                                        <i class="bi bi-send"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chat-suggestions" id="chatSuggestions">
+                                <button class="suggestion-btn" data-query="What are the symptoms of flu?">
+                                    <i class="bi bi-thermometer"></i>
+                                    Flu symptoms
+                                </button>
+                                <button class="suggestion-btn" data-query="How to manage stress?">
+                                    <i class="bi bi-heart"></i>
+                                    Stress management
+                                </button>
+                                <button class="suggestion-btn" data-query="Healthy diet recommendations">
+                                    <i class="bi bi-apple"></i>
+                                    Diet advice
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="./assets/vendors/OwlCarousel2-2.3.4/dist/owl.carousel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="./assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Healthcare script">
+    <meta name="author" content="Nyerhovwo.t">
+    <meta name="generator" content="">
+    <title>Health4Life</title>
+
+    <!--favicons-->
+    <link rel="stylesheet" href="">
+
+    <!--vendors-->
+    <link rel="stylesheet" href="./assets/vendors/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./assets/vendors/OwlCarousel2-2.3.4/dist/assets/owl.carousel.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!--main-->
+    <link rel="stylesheet" href="./assets/css/h4l.css">
+
+</head>
+<body class="display"> 
+    <main class="desktop">
+
+        <a class="aichat btn" type="button" data-bs-toggle="modal" data-bs-target="#aiModal" href=""><i class="bi bi-chat"></i></a>
+        <!-- Modal -->
+        <div class="modal fade" id="aiModal" tabindex="-1" aria-labelledby="aiModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                <!--<div class="modal-header">
+                    <h1 class="modal-title fs-5" id="aiModalLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>-->
+                <div class="modal-body">
+                    <div class="py-5 p-5"> 
+                        <h1 class="text-center">AI chat here? Allegedly</h1>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Hey</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content login-modal">
+                    <div class="modal-header border-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="text-center mb-4">
+                            <div class="login-icon">
+                                <i class="bi bi-heart-pulse-fill"></i>
+                            </div>
+                            <h2 class="login-title">Welcome Back</h2>
+                            <p class="login-subtitle">Sign in to your Health4Life account</p>
+                        </div>
+                        
+                        <form class="login-form">
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" placeholder="Email address" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" placeholder="Password" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <a href="#" class="forgot-password">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-login w-100 mb-3">
+                                <span>Sign In</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                            
+                            <div class="text-center">
+                                <p class="mb-0">Don't have an account? 
+                                    <a href="#" class="switch-form" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#signupModal">Sign up</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content signup-modal">
+                    <div class="modal-header border-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="text-center mb-4">
+                            <div class="signup-icon">
+                                <i class="bi bi-person-plus-fill"></i>
+                            </div>
+                            <h2 class="signup-title">Join Health4Life</h2>
+                            <p class="signup-subtitle">Create your account and start your health journey</p>
+                        </div>
+                        
+                        <form class="signup-form">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control" placeholder="First name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control" placeholder="Last name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" placeholder="Email address" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                                    <input type="tel" class="form-control" placeholder="Phone number" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" placeholder="Password" required>
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleSignupPassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                    <input type="password" class="form-control" placeholder="Confirm password" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-signup w-100 mb-3">
+                                <span>Create Account</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                            
+                            <div class="text-center">
+                                <p class="mb-0">Already have an account? 
+                                    <a href="#" class="switch-form" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">Sign in</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--
+        navbar -->
+        <div class="navbar fixed-top">
+            <div class="logo" style="height: 12px; width: 140px;">
+            <a href="" class="log"><img src="./assets/img/logo/2-removebg-preview.png" class="img-fluid"  alt=""></a>  
+            </div>
+
+            <ul class="nav-item">
+            <li><a href="/H4L/diagnosis.html" class="active">Diagnosis</a></li>
+            <li><a href="/H4L/services.html">Services</a></li>
+            <li><a href="/H4L/contact.html">Contacts</a></li>
+            </ul>
+
+            <div class="users">
+            <a href="" class="user" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-person-fill"></i>Login</a>
+            <a href="" data-bs-toggle="modal" data-bs-target="#signupModal">Register</a>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="main">
+            <p class="first">Quick And Easy Medical Solutions At Your Door Step</p> <br>
+            <p class="next">be the the first in line to experience the a whole new world to tackling health issues hand in hand with ai suggetions</p>
+            <div class="button">
+                <a href="" class="btn fst">Get started</a>
+                <a href="" class="btn snd">Check If You're Eligible</a>
+            </div>
+            </div>
+
+            <div class="no">
+                <p><i class="bi bi-check-circle text-light"></i> Backed by medical personnels on standby for your convenience</p>
+                <p><i class="bi bi-check-circle text-light"></i> 90% ai accuracy rate for pinpointing ailments</p>
+                <p><i class="bi bi-check-circle text-light"></i> 24/7 uptime service around the clock</p>
+            </div>
+        </div>
+        
+        <!-- Section:Block -->  
+        <div class="container py-3 my-5 mt-5 text-center invisible">
+            block   
+        </div>
+
+        <!--
+        hero-->
+        <!-- Section: Hero -->
+        <div class="section m-2">
+            <div class="webmed-hero rounded-4 shadow">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-lg-7 order-lg-2 mb-2 mb-lg-0">
+                        <div class="mb-5 mb-lg-0">
+                                <img data-aos="zoom-in" data-aos-delay="500" src="./assets/img/hero/pict.jpg" alt="Image" loading="lazy" class="img-fluid">
+                        </div>
+
+                    </div>
+                    <div class="col-lg-5 order-lg-1 webmed-hero-info">
+                        <div class="">
+                            <h1 class="heading float-left mb-3" data-aos="fade-up" data-aos-delay="100">Understand your health with instant symptom analysis</h1>
+
+                            <p class="text-dark" data-aos="fade-up" data-aos-delay="300">Fast and accurate medical insights at your fingertips. Our digital platform helps you identify potential health conditions quickly and confidentially.</p>
+
+                            <div class="hstack gap-3">
+                            <a class="my-4" href="#diagnosis" data-aos="fade-up" data-aos-delay="300"><button class="btn float-end">Check Now</button></a>
+                            <!--<a class="my-4" data-aos="fade-up" data-aos-delay="300"><button class="btn float-end">Learn More</button></a>-->
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+            </div>		
+        </div>
+
+        <!-- Section:Block -->  
+        <div class="container py-3 my-5 mt-5 text-center invisible">
+            block   
+        </div>
+
+        <!-- Section: Features -->
+        <div>
+            <div class="container my-5">
+                <div class="text-center">
+                <h data-aos="fade-up" data-aos-delay="300">Features</h>
+                <h1 data-aos="fade-up" data-aos-delay="400">Smart Health Solutions</h1>
+                <h6 data-aos="fade-up" data-aos-delay="500">Advanced technology for precise medical assessment</h6>
+                </div>
+                <div>
+                    <div class="row mt-5">
+                        <div data-aos="fade-up" data-aos-delay="700" class="col-lg-4 mb-4">
+                            <div class="p-4 border wm-feature-block wm-feature rounded-2 shadow">
+                                <p data-aos="fade-left" data-aos-delay="800">Quick</p>
+                                <h1 data-aos="fade-left" data-aos-delay="800">Fast symptom identification</h1>
+                                <p data-aos="fade-left" data-aos-delay="800">Input symptoms and receive immediate potential diagnosis</p>
+                                <a data-aos="fade-left" data-aos-delay="800" href="#process" class="btn w-100 text-start">Explore <i class="bi bi-chevron-double-right float-end"></i><span class="right"></span></a>
+                                <img data-aos="zoom-in" data-aos-delay="800" class="imgcon" loading="lazy" src="./assets/img/features/feature-1.jpeg" alt="">
+                            </div>
+                        </div>
+                        <div data-aos="fade-up" data-aos-delay="800" class="col-lg-4 mb-4">
+                            <div class="p-4 border wm-feature-block wm-feature rounded-2 shadow">
+                                <p data-aos="fade-left" data-aos-delay="900">Expert</p>
+                                <h1 data-aos="fade-left" data-aos-delay="900">Professional medical guidance</h1>
+                                <p data-aos="fade-left" data-aos-delay="900">Verified medical professionals review your potential conditions</p>
+                                <a data-aos="fade-left" data-aos-delay="900" href="#process" class="btn w-100 text-start">Learn <i class="bi bi-chevron-double-right float-end"></i><span class="right"></span></a>
+                                <img data-aos="zoom-in" data-aos-delay="900" class="imgcon" loading="lazy" src="./assets/img/features/features-2-1.jpg" alt="">
+                            </div>
+                        </div>
+                        <div data-aos="fade-up" data-aos-delay="900" class="col-lg-4 mb-4">
+                            <div class="p-4 border wm-feature-block wm-feature rounded-2 shadow">
+                                <p data-aos="fade-left" data-aos-delay="1000">Secure</p>
+                                <h1 data-aos="fade-left" data-aos-delay="1000">Confidential Health info protection</h1>
+                                <p data-aos="fade-left" data-aos-delay="1000">Your personal data remains private and encrypted in our database</p>
+                                <a data-aos="fade-left" data-aos-delay="1000" href="#process" class="btn w-100 text-start">Discover <i class="bi bi-chevron-double-right float-end"></i><span class="right"></span></a>
+                                <img data-aos="zoom-in" data-aos-delay="1000" class="imgcon" loading="lazy" src="./assets/img/features/feature-3.jpeg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section:Block -->  
+        <div class="container py-3 my-5 mt-5 text-center invisible">
+            block   
+        </div>
+
+        <!-- Section: Process -->
+        <div class="container webmed-process">
+            <div>
+                <p data-aos="fade-up" data-aos-delay="300">Process</p>
+                <h1 data-aos="fade-left" data-aos-delay="400">Whats New In House?</h1>
+                <p data-aos="fade-left" data-aos-delay="500">Simple and intuitive platform designed for easy medical assessment.</p>
+            </div>
+            <div class="container px-5 py-5 webmed-process-hero rounded-2 shadow">
+                <div class="row align-items-center justify-content-between">
+                    <div class="col-lg-5 order-lg-1 webmed-process-hero-info">
+                        <div class="">
+                            <h1 data-aos="fade-left" data-aos-delay="500" class="heading float-left mb-3" data-aos="fade-up" data-aos-delay="100">Revolutionizing Healthcare: Meet Your AI Hospital Assistant 🤖❤️</h1>
+
+                            <p data-aos="fade-left" data-aos-delay="700" class="text-dark">Welcome to the Future of Healthcare Navigation In a world where healthcare complexity often feels overwhelming, we're excited to introduce a groundbreaking solution that 
+                                puts clarity, convenience, and compassion at your fingertips. Meet your new AI Hospital Assistant – your personal guide through the healthcare journey, available 24/7 to transform how you 
+                                interact with medical care..
+                            </p>
+                            <p data-aos="fade-left" data-aos-delay="900">
+                                Ever Found Yourself Asking... <br>
+                                "Which specialist do I need for this symptom?" <br>
+                                "How do I prepare for my upcoming procedure?" <br>
+                                "What are my insurance options for this treatment?" <br>
+                                "Where do I even begin with my health concerns?" <br>
+                                If these questions sound familiar, you're not alone. The healthcare system can be confusing, intimidating, and time-consuming. That's exactly why we created our AI Hospital Assistant – 
+                                to bridge the gap between medical expertise and patient understanding.
+                            </p>
+                            <p data-aos="fade-left" data-aos-delay="1100">
+                                What Exactly Is Our AI Hospital Assistant?
+                                Think of me as your knowledgeable healthcare companion, available whenever you need guidance. I'm not here to replace your doctors, but to enhance your healthcare experience by:
+                                Your Digital Healthcare Navigator
+                                I help you navigate our hospital's services, understand medical terminology, prepare for appointments, and connect you with the right resources – all in plain, understandable language.
+                            </p>
+
+                            <div class="hstack process-btn gap-3">
+                            <a data-aos="fade-left" data-aos-delay="500" type="button" class="my-4 btn float-end" data-aos="fade-up" data-aos-delay="300">Check Now</a>
+                            <a data-aos="fade-left" data-aos-delay="500" type="button" class="my-4 btn float-end" data-bs-toggle="modal" data-bs-target="#staticBackdrop" data-aos="fade-up" data-aos-delay="300">Learn More</a>
+                            </div>
+                            <!-- Modal -->
+                            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                                    <div class="modal-content">
+                                    <!--<div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>-->
+                                    <div class="modal-body">
+                                        <div class="container px-5 py-5 webmed-process-hero rounded-2">
+                                            <div class="row align-items-center justify-content-between">
+                                                <div class="col-lg-12 webmed-process-hero-info">
+                                                    <div class="">
+                                                        <h1 class="heading float-left mb-3" data-aos="fade-up" data-aos-delay="100">Revolutionizing Healthcare: Meet Your AI Hospital Assistant 🤖❤️</h1>
+
+                                                        <p class="text-dark">Welcome to the Future of Healthcare Navigation In a world where healthcare complexity often feels overwhelming, we're excited to introduce a groundbreaking solution that 
+                                                            puts clarity, convenience, and compassion at your fingertips. Meet your new AI Hospital Assistant – your personal guide through the healthcare journey, available 24/7 to transform how you 
+                                                            interact with medical care..
+                                                        </p>
+                                                        <p>
+                                                            Ever Found Yourself Asking... <br>
+                                                            "Which specialist do I need for this symptom?" <br>
+                                                            "How do I prepare for my upcoming procedure?" <br>
+                                                            "What are my insurance options for this treatment?" <br>
+                                                            "Where do I even begin with my health concerns?" <br>
+                                                            If these questions sound familiar, you're not alone. The healthcare system can be confusing, intimidating, and time-consuming. That's exactly why we created our AI Hospital Assistant – 
+                                                            to bridge the gap between medical expertise and patient understanding.
+                                                        </p>
+                                                        <p>
+                                                            What Exactly Is Our AI Hospital Assistant?
+                                                            Think of me as your knowledgeable healthcare companion, available whenever you need guidance. I'm not here to replace your doctors, but to enhance your healthcare experience by:
+                                                            Your Digital Healthcare Navigator
+                                                            I help you navigate our hospital's services, understand medical terminology, prepare for appointments, and connect you with the right resources – all in plain, understandable language.
+                                                        </p>
+                                                        <p>
+                                                            Always Available Support
+                                                            Whether it's 2 PM or 2 AM, whether you're at home or on the go, I'm here to answer your questions about our services, help with administrative tasks, and 
+                                                            provide general health information when you need it most.
+                                                        </p>
+                                                        <p>
+                                                            Here's How I Can Make Your Healthcare Journey Smoother:
+                                                            Before Your Visit
+                                                            1.Smart Service Matching: Tell me about your symptoms or needs, and I'll help direct you to the appropriate specialist or service <br>
+                                                            2.Appointment Preparation: Get personalized checklists for your upcoming visits or procedures <br>
+                                                            3.Insurance Guidance: Understand coverage options and billing processes <br>
+                                                            4.Location Assistance: Find the right department and parking information <br>
+                                                        </p>
+                                                        <p>
+                                                            During Your Care
+                                                            ৹ Medical Terminology Translator: Confused by medical jargon? I'll explain it in everyday language <br>
+                                                            ৹ Process Explainer: Understand what to expect during tests, treatments, or hospital stays <br>
+                                                            ৹ Resource Connector: Quickly access patient education materials and support services <br>
+
+                                                            After Your Appointment
+                                                            ৹ Treatment Plan Clarifier: Review and understand your doctor's instructions <br>
+                                                            ৹ Medication Helper: Get information about your prescriptions and potential interactions <br>
+                                                            ৹ Follow-up Scheduler: Never miss important follow-up appointments <br>
+                                                            ৹ Recovery Support: Access post-procedure care instructions and warning signs to watch for
+                                                        </p>
+                                                        <p>
+                                                            Beyond Basic Q&A – A Truly Intelligent Companion
+                                                            Our AI assistant goes beyond simple chatbot responses. I'm built with: <br>
+                                                            Medical Expertise Integration
+                                                            Trained on reliable medical information and integrated with our hospital's specific protocols and services to provide accurate, relevant guidance. <br>
+                                                            Contextual Understanding
+                                                            I remember our conversation history and can provide personalized responses based on your specific situation and previous interactions. <br>
+                                                            Multi-language Support
+                                                            Breaking down language barriers to ensure every patient receives clear, understandable information in their preferred language.
+                                                        </p>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>  
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Understood</button>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div data-aos="zoom-in" data-aos-delay="500" class="col-lg-7 order-lg-2 mb-2 mb-lg-0">
+                        <div class="mb-5 mb-lg-0">
+                                <img src="./assets/img/process/possessed-photography-YKW0JjP7rlU-unsplash.jpg" alt="Image" class="img-fluid">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!--
+            <div id="process" class="mt-3">
+                <h1 data-aos="fade-left" data-aos-delay="300">How our symptom checker works</h1>
+                <p data-aos="fade-left" data-aos-delay="400">Get insights in three straightforward steps.</p>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-4 mb-4">
+                    <div class="p-4 wm-process border rounded-2">
+                        <img data-aos="zoom-in" data-aos-delay="500" class="imgcon1" loading="lazy" src="./assets/img/process/process-1.jpeg" alt="">
+                        <h2 data-aos="fade-left" data-aos-delay="400">Enter your symptoms</h2>
+                        <p data-aos="fade-left" data-aos-delay="500">Click on the floating chat icon at the bottom right edge of the screen and enter your symptoms into our user-friendly interface.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="p-4 wm-process border rounded-2">
+                        <img data-aos="zoom-in" data-aos-delay="500" class="imgcon1" loading="lazy" src="./assets/img/process/procces-2.jpg" alt="">
+                        <h2 data-aos="fade-left" data-aos-delay="400">Analyze potential conditions</h2>
+                        <p data-aos="fade-left" data-aos-delay="500">Our system analyzes your input and provides potential conditions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="p-4 wm-process border rounded-2">
+                        <img data-aos="zoom-in" data-aos-delay="500" class="imgcon1" loading="lazy" src="./assets/img/process/process-3.jpg" alt="">
+                        <h3 data-aos="fade-left" data-aos-delay="400">3. Consult Professionals</h3>
+                        <p data-aos="fade-left" data-aos-delay="500">Connect with medical experts for further guidance.</p>
+                    </div>
+                </div>
+            </div>-->
+        </div>
+
+        <!-- Section:Block -->  
+        <div class="container py-3 my-5 mt-5 text-center invisible">
+            block   
+        </div>
+
+        <!--whyus-->
+        <div class="container py-3 my-5 mt-5 text-center invisible">
+            <h2 data-aos="fade-left" data-aos-delay="300">Why Us?</h2>
+            <p data-aos="fade-left" data-aos-delay="400">Discover the unique benefits of our symptom checker</p>
+        </div>
+        <div class="section whyus my-5">
+            <div class="container text-center">
+                <h data-aos="fade-left" data-aos-delay="300">Benefits?</h>
+                <h1 data-aos="fade-left" data-aos-delay="400">Why Choose Our Services</h1>
+                <h6 data-aos="fade-left" data-aos-delay="500">Comprehensive health insights tailored to your specific symptoms</h6>
+            </div>
+            <div class="container wm-whyus mt-5">
+                <div class="row">
+                    <div class="col-lg-8 mb-4">
+                        <div class="p-4 wm-whyus-pod border rounded-2 shadow">
+                            <img data-aos="zoom-in" data-aos-delay="500" class="imgcon2 img-fluid" loading="lazy" src="./assets/img/whyus/kelly-sikkema-UaO58q6ioxI-unsplash.jpg" alt="">
+                            <h1 data-aos="fade-down" data-aos-delay="500">Expertise & Credentials</h1>
+                            <p data-aos="fade-down" data-aos-delay="600">Board-Certified Specialists: All our physicians are board-certified with proven expertise</p>
+                            <p data-aos="fade-down" data-aos-delay="700">Decades of Combined Experience: Our medical team brings together X years of collective experience</p>
+                            <p data-aos="fade-down" data-aos-delay="800">Top Medical School Graduates: Our doctors are graduates of renowned medical institutions</p>
+                            <p data-aos="fade-down" data-aos-delay="900">Continuous Medical Education: We stay current with the latest medical advancements and treatments</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div data-aos="fade-down" data-aos-delay="500" class="p-4 wm-whyus-pod border mb-2 rounded-2 shadow">
+                            <img class="imgcon2" src="./assets/img/whyus/whyus-3.jpeg" alt="">
+                            <h3>Ease Of Use</h3>
+                            <p>Designed with user-friendliness in mind, our platform allows you to quickly enter symptoms and receive insights without any hassle.</p>
+                        </div>
+
+                        <div data-aos="fade-down" data-aos-delay="500" class="p-4 wm-whyus-pod border mb-2 rounded-2 shadow">
+                            <img class="imgcon2" src="./assets/img/whyus/whyus-3.jpeg" alt="">
+                            <h3>Confidentiality</h3>
+                            <p>We prioritize your privacy. All interactions are secure and confidential.</p>
+                        </div> 
+
+                        <div data-aos="fade-down" data-aos-delay="500" class="p-4 wm-whyus-pod border mb-2 rounded-2 shadow">
+                            <img class="imgcon2" src="./assets/img/whyus/whyus-3.jpeg" alt="">
+                            <h3>AI-Powered Symptom Checker</h3>
+                            <p>In house responsive and available smart tools to help you understand your symptoms.</p>
+                        </div> 
+
+                        <div data-aos="fade-down" data-aos-delay="500" class="p-4 wm-whyus-pod border rounded-2 shadow">
+                            <img class="imgcon2" src="./assets/img/whyus/whyus-3.jpeg" alt="">
+                            <h3>24/7 Access</h3>
+                            <p>Medical care when you need it, without appointment delays.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section:Block -->  
+        <div class="container py-3 my-5 mt-5 text-center invisible">
+            block   
+        </div>
+
+         <!-- testimonials-->
+        <div class="section testimonials my-5">
+            <div class="container text-center">
+                <h data-aos="fade-left" data-aos-delay="300">Testimonials</h>
+                <h1 data-aos="fade-left" data-aos-delay="400">What Our Users Say</h1>
+                <h6 data-aos="fade-left" data-aos-delay="500">Real experiences from people who found clarity with our symptom checker</h6>
+            </div>
+            <!-- testimonial carousel-->
+            <div class="owl-carousel testimonial-patient px-5 owl-theme z-3">
+                <div class="item webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"The symptom checker was incredibly easy to use and provided accurate information. It helped me understand my symptoms better."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/base.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Harold Emmet.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"Fast, confidential, and precise medical insights."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/maryann.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Maryann Barcley.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"The care I received was exceptional..."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/ebonymaw.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Ebony Maw.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"This platform helped me identify my condition early and potentially saved my life."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/holly.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Holly Snow.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"Webmed and thier team have been my family's primary care provider for over 5 years. They remember personal details about 
+                        our lives and make us feel like more than just patients. When my son developed asthma, they created a comprehensive management plan that has kept him out of the emergency 
+                        room for two years straight."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/johnson.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>The Johnson Family.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"As someone who used to avoid doctors, I can't believe I'm saying this, but I actually look forward to my appointments. The online scheduling makes it so easy, and the staff always 
+                        makes me feel comfortable. They explain everything in plain English and never rush me through my questions."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/noah.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Michael T.</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="owl-carousel testimonial-patient px-5 owl-theme z-3">
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"Living in a rural area, I used to drive 2 hours for specialist appointments. Now, with their telemedicine service, I get the same quality care from my living room. The video quality 
+                        is crystal clear, and the doctors are just as thorough as in-person visits."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/micheal.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Noah K.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"I was skeptical about virtual visits until I had a sudden skin rash on a Sunday evening. Within 20 minutes, I was video-chatting with a dermatologist who diagnosed my condition and sent 
+                        a prescription to my local pharmacy. The convenience is life-changing."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/david.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>David R.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"After being diagnosed with Type 2 diabetes, I felt overwhelmed and scared. The diabetes education program here gave me the tools and confidence to manage my condition. My A1C has dropped 
+                        from 9.2 to 6.1 in just 6 months, and I've reduced my medication by half."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/download.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Francis Gracias.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"When my daughter cut her hand deeply on a weekend, I panicked. The urgent care team saw us immediately, stitched her up perfectly, and even called the next day to check on her. 
+                        We avoided the ER wait and saved thousands of dollars."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/amanda.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Amanda Desanta.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"I've seen multiple cardiologists over the years, but none took the time to explain things like Dr. Chen does. He drew diagrams, answered all my family's questions, and created a 
+                        treatment plan that actually fits my lifestyle. My heart health has never been better."</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/robert.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Robert Downey Jnr.</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="item shadow webmed-testimonial">
+                    <div class="rating">★★★★★</div>
+                    <blockquote>"I woke up with severe chest pain at 3 AM. Instead of going to the ER, I used the 24/7 telemedicine service. The doctor assessed me within minutes, determined it wasn't cardiac, 
+                        and saved me from a stressful and expensive ER visit.</blockquote>
+                    <div class="patient-info">
+                        <div class="testimg">
+                        <img src="./assets/img/testimonial/trevor.jpeg" alt="Patient photo">
+                        </div>
+                        <div>
+                        <strong>Trevor Townley.</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Section:Block -->  
+        <div class="container py-3 my-5 mt-5 text-center invisible">
+            block   
+        </div>
+
+        <div class="section mg-sqiglly">
+
+        <!-- Section:Block -->  
+        <div id="contact" class="container py-3 my-5 mt-5 text-center invisible">
+            block   
+        </div>
+
+        <!-- call to action -->
+        <div class="section webmed-takeoff section-2 mt-5">
+            <div class="container-xxl p-5 py-5 mt-5 rounded-4 px-5">
+                <div class="row align-items-center justify-content-between py-5">
+                    <div data-aos="fade-right" data-aos-delay="300" class="col-lg-6 mb-2 mb-lg-0">
+                        <div class="text-start">
+                        <i class="bi bi-arrow-right fs-1 fw-bolder"></i>
+                        <h1 data-aos="fade-right" data-aos-delay="500">Take Control Now</h1>
+                        <p data-aos="fade-right" data-aos-delay="600">Start your health journey with our comprehensive symptom analysis platform</p>
+                        <div class="webmed-takeoff-btn">
+                            <a data-aos="fade-right" data-aos-delay="700" class="btn border" href="">Begin</a>
+                            <a data-aos="fade-right" data-aos-delay="900" class="btn border" href="">Contact</a>
+                        </div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-left" data-aos-delay="500" class="col-lg-6 webmed-hero-info">
+                        <div class="text-end">
+                            <i class="bi bi-life-preserver fs-1 fw-bolder"></i>
+                            <h1 data-aos="fade-left" data-aos-delay="700">Need Professional Guidance</h1>
+                            <p data-aos="fade-left" data-aos-delay="800">Connect with our medical experts for personalized health consultations</p>
+
+                            <div class="float-end webmed-takeoff-btn">
+                                <a data-aos="fade-left" data-aos-delay="900" class="btn border" href="">Consult</a>
+                                <a data-aos="fade-left" data-aos-delay="1100" class="btn border" href="">Support</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+            </div>		
+        </div>
+    
+
+        <!-- Section:Block -->  
+        <div class="container py-3 my-3 mt-5 text-center invisible">
+            block
+        </div>
+
+
+        <!-- Section: Footer -->
+        <div class="section footer">
+            <div class="container-fluid text-center p-5 py-3">
+                <h1 data-aos="fade-down" data-aos-delay="300">WEBMED</h1>
+                <p data-aos="fade-left" data-aos-delay="500">Your Health, Our Priority</p>
+                <div class="hstack footer-infoe gap-1 justify-content-center">
+                    <a data-aos="fade-left" data-aos-delay="500" href="" class="btn">About Us</a>
+                    <a data-aos="fade-left" data-aos-delay="600" href="" class="btn">Services</a>
+                    <a data-aos="fade-left" data-aos-delay="700" href="" class="btn">Contact</a>
+                    <a data-aos="fade-left" data-aos-delay="800" href="" class="btn">Support</a>
+                    <a data-aos="fade-left" data-aos-delay="900" href="" class="btn">Resources</a>
+                </div>
+                <hr>
+                <div class="footer-info gap-3">
+                    <p data-aos="fade-left" data-aos-delay="500">© 2025 WEBMED. All rights reserved.</p>
+                    <div data-aos="fade-left" data-aos-delay="600" class="me-auto">
+                        <a href="">Privacy Policy</a>
+                        <a href="">terms of service</a>
+                        <a href="">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="curve">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+        </div>
+
+        </div>
+        
+
+    </main>
+    <main class="mobile">
+
+    </main> 
+
+    <!--
+    scrpt-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="./assets/vendors/OwlCarousel2-2.3.4/dist/owl.carousel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+        $('.owl-carousel').owlCarousel({
+            stagepadding: 50,
+            loop:true,
+            margin:10,
+            autoplay:true,
+            autoplayTimeout:2000,
+            autoplayHoverPause:true,
+            responsive:{
+                0:{
+                    items:1
+                },
+                600:{
+                    items:3
+                },
+                1000:{
+                    items:5
+                }
+            }
+        })
+
+        // Password toggle functionality
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordField = this.parentElement.querySelector('input');
+            const icon = this.querySelector('i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        });
+
+        document.getElementById('toggleSignupPassword').addEventListener('click', function() {
+            const passwordField = this.parentElement.querySelector('input');
+            const icon = this.querySelector('i');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        });
+
+        function setLoading(btn, loading) {
+            if (!btn) return;
+            if (loading) {
+                btn.disabled = true;
+                if (!btn.dataset.original) btn.dataset.original = btn.innerHTML;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Processing...';
+            } else {
+                btn.disabled = false;
+                if (btn.dataset.original) btn.innerHTML = btn.dataset.original;
+            }
+        }
+
+        const API_BASE = 'http://localhost:3000';
+
+        document.querySelector('.login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value.trim();
+            const password = this.querySelector('input[type="password"]').value;
+            const submitBtn = this.querySelector('button[type="submit"]');
+            setLoading(submitBtn, true);
+            try {
+                const res = await fetch(`${API_BASE}/api/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    alert(data.error || 'Login failed');
+                } else {
+                    alert('Logged in successfully');
+                    const modalEl = document.getElementById('loginModal');
+                    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                    modal.hide();
+                }
+            } catch (err) {
+                alert('Network error. Please try again.');
+            } finally {
+                setLoading(submitBtn, false);
+            }
+        });
+
+        document.querySelector('.signup-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const first = this.querySelector('input[placeholder="First name"]').value.trim();
+            const last = this.querySelector('input[placeholder="Last name"]').value.trim();
+            const email = this.querySelector('input[type="email"]').value.trim();
+            const password = this.querySelectorAll('input[type="password"]')[0].value;
+            const confirm = this.querySelectorAll('input[type="password"]')[1].value;
+            const submitBtn = this.querySelector('button[type="submit"]');
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            const name = `${first} ${last}`.trim();
+            setLoading(submitBtn, true);
+            try {
+                const res = await fetch(`${API_BASE}/api/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ name, email, password })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    const msg = data.error || (data.errors && data.errors[0] && data.errors[0].msg) || 'Registration failed';
+                    alert(msg);
+                } else {
+                    alert('Account created successfully');
+                    const modalEl = document.getElementById('signupModal');
+                    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                    modal.hide();
+                }
+            } catch (err) {
+                alert('Network error. Please try again.');
+            } finally {
+                setLoading(submitBtn, false);
+            }
+        });
+
+        // Add smooth animations to modals
+        document.addEventListener('DOMContentLoaded', function() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.addEventListener('show.bs.modal', function() {
+                    this.querySelector('.modal-content').style.transform = 'scale(0.8)';
+                    this.querySelector('.modal-content').style.opacity = '0';
+                });
+                
+                modal.addEventListener('shown.bs.modal', function() {
+                    this.querySelector('.modal-content').style.transform = 'scale(1)';
+                    this.querySelector('.modal-content').style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

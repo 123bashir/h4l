@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Services · Health4Life</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/vendors/bootstrap-icons/bootstrap-icons.min.css">
+  <style>
+    body{font-family:Inter,system-ui;background:#f7fbff;color:#032e3b}
+    .hero{background:linear-gradient(135deg,#06b6d4 0%,#0ea5a6 100%);color:#012; padding:3rem;border-radius:14px}
+    .service-card {border-radius:12px; padding:1.25rem; background:linear-gradient(180deg,#fff,#f7ffff); box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+    .icon-circle {width:56px;height:56px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(6,182,212,.12);color:#06b6d4}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="./assets/img/logo/2-removebg-preview.png" height="36" alt=""> Health4Life</a>
+      <div><a class="btn btn-outline-primary" href="contact.html">Contact</a></div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <div class="hero d-flex align-items-center justify-content-between gap-4">
+      <div>
+        <h1 class="display-6 text-white">Services designed for every patient</h1>
+        <p class="text-white-50">Telemedicine, AI triage, prescriptions, medication management and care coordination — all in one place.</p>
+        <a href="contact.html" class="btn btn-dark">Get in touch</a>
+      </div>
+      <img src="./assets/img/hero/pict.jpg" class="rounded" style="max-width:280px" alt="">
+    </div>
+
+    <section class="mt-5">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="d-flex align-items-start gap-3">
+              <div class="icon-circle"><i class="bi bi-camera-video fs-4"></i></div>
+              <div>
+                <h5>Telemedicine</h5>
+                <p class="small text-muted">High-quality video visits with specialists. Fast booking and secure sessions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="d-flex align-items-start gap-3">
+              <div class="icon-circle"><i class="bi bi-robot fs-4"></i></div>
+              <div>
+                <h5>AI Symptom Checker</h5>
+                <p class="small text-muted">Instant triage to help you decide next steps and risk level.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="d-flex align-items-start gap-3">
+              <div class="icon-circle"><i class="bi bi-prescription fs-4"></i></div>
+              <div>
+                <h5>Medication Management</h5>
+                <p class="small text-muted">Refills, interactions checks, and adherence reminders.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5">
+      <h4>Why patients love us</h4>
+      <div class="row g-3 mt-3">
+        <div class="col-md-4"><div class="p-3 bg-white rounded-3 shadow-sm">Fast access • Transparent pricing • Clinician-reviewed</div></div>
+        <div class="col-md-4"><div class="p-3 bg-white rounded-3 shadow-sm">Secure records • HIPAA-ready (implement server side) • 24/7 support</div></div>
+        <div class="col-md-4"><div class="p-3 bg-white rounded-3 shadow-sm">Easy bookings • Telehealth • Local pharmacy integration</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4">
+    <small class="text-muted">© 2025 Health4Life</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
